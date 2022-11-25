@@ -37,7 +37,7 @@ Welcome to the google-sms-retriever wiki!
 // SMS User Consent, and will error if there was an error starting.
 val task = SmsRetriever.getClient(context).startSmsUserConsent(senderPhoneNumber /* or null */)
 
-### 4、封装类
+### 4、封装
 
 笔者对相关方法进行了封装，见BaseOptActivity
 
@@ -150,3 +150,41 @@ public abstract class BaseOptActivity extends Activity implements OtpReceivedInt
     }
 
 }
+
+### 5、你只需要依赖，然后继承我的封装类，在发起短信发起监听，然后在回调方法获取短信，并自动填入就可以了。
+
+通过短信验证码自动填充，可以做到对用户无感知的自动填充。
+
+public class MainActivity extends BaseOptActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+
+        setContentView(R.layout.activity_main);
+    
+    }
+
+    private void sendSMs(){
+        
+        //发送短信的代码
+        //.....
+        
+        /**
+         * 在发送短信后发起监听
+         */
+        smsRetriever();
+    }
+
+    @Override
+    public void onOtpReceived(String otp) {
+
+        if(otp.contains("xxxx")){
+
+            //按照短信格式截取短信内的验证码
+        }
+
+    }
+}
+
