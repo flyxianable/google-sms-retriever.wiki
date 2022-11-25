@@ -4,7 +4,11 @@ Welcome to the google-sms-retriever wiki!
 
 国内安卓手机只能通过添加短信读取权限来拦截手机短信，很多用户比较反感这种方式，感觉隐私和安全得不到保障。
 
+**【SMS Retriever API和user-consent】**
+
 海外版有google play服务的手机可以使用google提供的短信拦截api进行短信验证的自动填充，并且不需要添加短信读取权限。
+
+google提供了两种方式：SMS Retriever API、 和 SMS User Consent API，本文只介绍SMS Retriever API
 
 
 
@@ -18,7 +22,25 @@ Welcome to the google-sms-retriever wiki!
 
     https://androidwave.com/automatic-sms-verification-android/
 
-## 三、实现步骤
+
+## 三、短信内容的要求
+
+https://developers.google.com/identity/sms-retriever/choose-an-api
+
+
+  | 短信检索器 | 短信用户同意
+-- | -- | --
+消息要求 | 唯一标识您的应用的 11 位哈希代码 | 至少包含一个数字的 4-10 位字母数字代码
+发件人要求 | 无 | 发件人不得位于用户的联系人列表中
+用户互动 | 无 | 点按一下即可批准
+
+**所以，sms-retriever API 的短信内容必须包含唯一标识您的应用的 11 位哈希代码，**
+
+**生成方式见：https://developers.google.com/identity/sms-retriever/verify#generating_a_one-time_code**
+
+
+
+## 四、实现步骤
 
 ### 1、添加依赖
 
