@@ -61,7 +61,7 @@ The Task<Void> will be successful if SmsRetriever was able to start
 
  SMS User Consent, and will error if there was an error starting.
 
-**val task = SmsRetriever.getClient(context).startSmsUserConsent(senderPhoneNumber /* or null */)**
+val task = SmsRetriever.getClient(context).startSmsUserConsent(senderPhoneNumber /* or null */)
 
 ### 4、封装
 
