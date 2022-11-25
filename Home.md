@@ -52,11 +52,13 @@ https://developers.google.com/identity/sms-retriever/choose-an-api
 
    笔者的场景是短信验证码登录注册，用户需要先填入自己的手机号，所以这里不涉及，读者可自行阅读相关文档
 
+
 ### 3、开始监听
 
-// Start listening for SMS User Consent broadcasts from senderPhoneNumber
-// The Task<Void> will be successful if SmsRetriever was able to start
-// SMS User Consent, and will error if there was an error starting.
+ Start listening for SMS User Consent broadcasts from senderPhoneNumber
+The Task<Void> will be successful if SmsRetriever was able to start
+ SMS User Consent, and will error if there was an error starting.
+
 val task = SmsRetriever.getClient(context).startSmsUserConsent(senderPhoneNumber /* or null */)
 
 ### 4、封装
